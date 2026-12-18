@@ -117,11 +117,34 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:Geist,Arial,sans-
 }
 @media (orientation:landscape) and (max-height:600px){#prev .ar{font-size:0}#prev .ar::before{content:"\2191";font-size:20px}#next .ar{font-size:0}#next .ar::before{content:"\2193";font-size:20px}#next{flex-direction:column-reverse!important}}
 #bar .ar{font-weight:400}
+/* turned mode (?turn=1): a phone held upright gets the deck drawn sideways, filling the screen */
+html.turn #rot{display:none!important}
+html.turn #stage,html.turn #bar,html.turn #prog{visibility:visible!important}
+html.turn body{position:fixed;top:0;left:var(--tw);width:var(--th);height:var(--tw);transform-origin:0 0;transform:rotate(90deg);overflow:hidden}
+
+html.turn #prev .ar{font-size:0}
+html.turn #prev .ar::before{content:"\2191";font-size:20px}
+html.turn #next .ar{font-size:0}
+html.turn #next .ar::before{content:"\2193";font-size:20px}
+html.turn #next{flex-direction:column-reverse!important}
+html.turn #bar{left:auto;right:calc(6px + env(safe-area-inset-right,0px));top:6px;bottom:6px;transform:none;width:auto;max-width:none;flex-direction:column;justify-content:space-between;padding:6px;gap:6px;border-radius:22px}
+html.turn #bar button{width:44px;height:44px}
+html.turn #bar button.nav{flex:1;width:64px;height:auto;min-height:64px;padding:0;flex-direction:column;gap:2px;font-size:14px;justify-content:center}
+html.turn #bar #prev{order:1}
+html.turn #bar #count{order:2}
+html.turn #bar #next{order:3}
+html.turn #bar #toc{order:4}
+html.turn #bar #ovbtn{order:5}
+html.turn #bar button.nav{font-size:15px}
+html.turn #count{min-width:0;padding:2px 0;font-size:14px}
+html.turn #prev .ar,html.turn #next .ar{line-height:1}
+html.turn #menu{left:auto;right:90px;bottom:6px;transform:none;width:min(520px,calc(100vw - 110px));max-height:calc(100vh - 12px)}
+html.turn #jt{left:calc(50% - 45px)}
 </style>
 <script>
 /* freshness: GitHub Pages lets browsers keep index.html for 10 minutes. On every open, ask for version.json past the cache;
    if a newer build is out, reload once onto it (?v=build), so a phone that opened the page earlier always gets the latest. */
-const BUILD="20261218083238";
+const BUILD="20261218083426";
 fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===BUILD)return;
   const u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.href)}).catch(()=>{});
 </script>
@@ -166,8 +189,12 @@ fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if
 const deck=document.getElementById('deck'),slides=[...deck.querySelectorAll('.slide')],N=slides.length;
 const count=document.getElementById('count'),prog=document.getElementById('prog'),bar=document.getElementById('bar');
 let cur=-1;
-function fit(){const rail=getComputedStyle(bar).flexDirection==='column';/* phones in landscape: controls are a rail on the right */
-  const w=rail?Math.max(100,innerWidth-bar.offsetWidth-16):innerWidth,h=rail?innerHeight:Math.max(100,innerHeight-bar.offsetHeight-28),s=Math.min(w/1920,h/1080);
+const TURN=new URLSearchParams(location.search).has('turn');
+function turned(){return TURN&&innerHeight>innerWidth&&innerWidth<=900}
+function setTurn(){const on=turned();document.documentElement.classList.toggle('turn',on);if(on){document.documentElement.style.setProperty('--tw',innerWidth+'px');document.documentElement.style.setProperty('--th',innerHeight+'px')}}
+function VW(){return turned()?innerHeight:innerWidth}function VH(){return turned()?innerWidth:innerHeight}
+function fit(){setTurn();const rail=getComputedStyle(bar).flexDirection==='column';/* phones in landscape: controls are a rail on the right */
+  const w=rail?Math.max(100,VW()-bar.offsetWidth-16):VW(),h=rail?VH():Math.max(100,VH()-bar.offsetHeight-28),s=Math.min(w/1920,h/1080);
   deck.style.left=(w/2)+'px';deck.style.top=(h/2)+'px';deck.style.transform=`scale(${s}) translate(-50%,-50%)`;}
 /* slides other than the cover live in slides/*.html and are fetched in the background */
 function ensure(s){if(!s.dataset.src)return Promise.resolve();if(!s._p)s._p=fetch(s.dataset.src,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>{s.innerHTML=t;s.removeAttribute('data-src')}).catch(e=>{s._p=null;throw e});return s._p.catch(()=>{})}
