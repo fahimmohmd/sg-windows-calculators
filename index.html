@@ -95,6 +95,13 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:Geist,Arial,sans-
  #fs{display:none!important}
 }
 </style>
+<script>
+/* freshness: GitHub Pages lets browsers keep index.html for 10 minutes. On every open, ask for version.json past the cache;
+   if a newer build is out, reload once onto it (?v=build), so a phone that opened the page earlier always gets the latest. */
+const BUILD="20261218082800";
+fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===BUILD)return;
+  const u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.href)}).catch(()=>{});
+</script>
 <div id="prog"></div>
 <div id="stage"><div id="deck">
 <section class="slide" hidden id="qr" data-transition="fade" style="background:#ffffff">
@@ -132,7 +139,7 @@ const count=document.getElementById('count'),prog=document.getElementById('prog'
 let cur=-1;
 function fit(){const r=bar.offsetHeight+28,h=Math.max(100,innerHeight-r),s=Math.min(innerWidth/1920,h/1080);deck.style.top=(h/2)+'px';deck.style.transform=`scale(${s}) translate(-50%,-50%)`;}
 /* slides other than the cover live in slides/*.html and are fetched in the background */
-function ensure(s){if(!s.dataset.src)return Promise.resolve();if(!s._p)s._p=fetch(s.dataset.src).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>{s.innerHTML=t;s.removeAttribute('data-src')}).catch(e=>{s._p=null;throw e});return s._p.catch(()=>{})}
+function ensure(s){if(!s.dataset.src)return Promise.resolve();if(!s._p)s._p=fetch(s.dataset.src,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>{s.innerHTML=t;s.removeAttribute('data-src')}).catch(e=>{s._p=null;throw e});return s._p.catch(()=>{})}
 function go(i){i=((i%N)+N)%N; /* loops: next on the last slide goes to the first, back on the first goes to the last */if(i===cur)return;
   if(cur>=0){slides[cur].hidden=true} /* slides stay loaded once opened, so their settings survive going back and forth */
   cur=i;const s=slides[i];s.hidden=false;ensure(s).then(()=>{if(cur===i)s.querySelectorAll('iframe.emb').forEach(f=>{if(!f.getAttribute('srcdoc'))f.srcdoc=f.dataset.doc})});
