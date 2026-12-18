@@ -104,11 +104,24 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:Geist,Arial,sans-
  #stage,#bar,#prog{visibility:hidden}
 }
 @keyframes rotph{0%,20%{transform:rotate(0)}55%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (orientation:landscape) and (max-height:600px){
+ #bar{left:auto;right:calc(6px + env(safe-area-inset-right,0px));top:6px;bottom:6px;transform:none;width:auto;max-width:none;flex-direction:column;justify-content:space-between;padding:6px;gap:6px;border-radius:22px}
+ #bar button{width:44px;height:44px}
+ #bar button.nav{flex:1;width:64px;height:auto;min-height:64px;padding:0;flex-direction:column;gap:2px;font-size:14px;justify-content:center}
+ #bar #prev{order:1}#bar #count{order:2}#bar #next{order:3}#bar #toc{order:4}#bar #ovbtn{order:5}
+ #bar button.nav{font-size:15px}
+ #count{min-width:0;padding:2px 0;font-size:14px}
+ #prev .ar,#next .ar{font-size:20px;line-height:1}
+ #menu{left:auto;right:90px;bottom:6px;transform:none;width:min(520px,calc(100vw - 110px));max-height:calc(100vh - 12px)}
+ #jt{left:calc(50% - 45px)}
+}
+@media (orientation:landscape) and (max-height:600px){#prev .ar{font-size:0}#prev .ar::before{content:"\2191";font-size:20px}#next .ar{font-size:0}#next .ar::before{content:"\2193";font-size:20px}#next{flex-direction:column-reverse!important}}
+#bar .ar{font-weight:400}
 </style>
 <script>
 /* freshness: GitHub Pages lets browsers keep index.html for 10 minutes. On every open, ask for version.json past the cache;
    if a newer build is out, reload once onto it (?v=build), so a phone that opened the page earlier always gets the latest. */
-const BUILD="20261218082939";
+const BUILD="20261218083238";
 fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===BUILD)return;
   const u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.href)}).catch(()=>{});
 </script>
@@ -142,9 +155,9 @@ fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if
 <nav id="bar" aria-label="Slide controls">
   <button id="toc" aria-label="Sections menu" aria-expanded="false" aria-controls="menu">&#9776;</button>
   <button id="ovbtn" aria-label="Slide overview (G)" title="Slide overview (G)" aria-controls="ov"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="7" height="7" rx="1.5"/><rect x="10" y="1" width="7" height="7" rx="1.5"/><rect x="1" y="10" width="7" height="7" rx="1.5"/><rect x="10" y="10" width="7" height="7" rx="1.5"/></svg></button>
-  <button id="prev" class="nav" aria-label="Previous slide">&#8592;<span>Back</span></button>
+  <button id="prev" class="nav" aria-label="Previous slide"><b class="ar">&#8592;</b><span>Back</span></button>
   <span id="count" aria-live="polite">1 / 1</span>
-  <button id="next" class="nav" aria-label="Next slide"><span>Next</span>&#8594;</button>
+  <button id="next" class="nav" aria-label="Next slide"><span>Next</span><b class="ar">&#8594;</b></button>
   <button id="fs" aria-label="Full screen">&#x26F6;</button>
 </nav>
 <div id="ov" role="dialog" aria-modal="true" aria-label="Slide overview" tabindex="-1" hidden><div id="ovhead"><h2>Calculators</h2><input id="ovq" type="search" placeholder="Search: wind, glass, uPVC, sound…" aria-label="Search slides" autocomplete="off" spellcheck="false"><div id="ovkeys"><kbd>&#8592;</kbd><kbd>&#8593;</kbd><kbd>&#8594;</kbd><kbd>&#8595;</kbd> move · <kbd>Enter</kbd> go · <kbd>Esc</kbd> or <kbd>G</kbd> close</div><button id="ovx" aria-label="Close overview">&#215;</button></div><div id="ovbody"></div><p id="ovnone" hidden>No slides match.</p></div>
@@ -153,7 +166,9 @@ fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if
 const deck=document.getElementById('deck'),slides=[...deck.querySelectorAll('.slide')],N=slides.length;
 const count=document.getElementById('count'),prog=document.getElementById('prog'),bar=document.getElementById('bar');
 let cur=-1;
-function fit(){const r=bar.offsetHeight+28,h=Math.max(100,innerHeight-r),s=Math.min(innerWidth/1920,h/1080);deck.style.top=(h/2)+'px';deck.style.transform=`scale(${s}) translate(-50%,-50%)`;}
+function fit(){const rail=getComputedStyle(bar).flexDirection==='column';/* phones in landscape: controls are a rail on the right */
+  const w=rail?Math.max(100,innerWidth-bar.offsetWidth-16):innerWidth,h=rail?innerHeight:Math.max(100,innerHeight-bar.offsetHeight-28),s=Math.min(w/1920,h/1080);
+  deck.style.left=(w/2)+'px';deck.style.top=(h/2)+'px';deck.style.transform=`scale(${s}) translate(-50%,-50%)`;}
 /* slides other than the cover live in slides/*.html and are fetched in the background */
 function ensure(s){if(!s.dataset.src)return Promise.resolve();if(!s._p)s._p=fetch(s.dataset.src,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>{s.innerHTML=t;s.removeAttribute('data-src')}).catch(e=>{s._p=null;throw e});return s._p.catch(()=>{})}
 function go(i){i=((i%N)+N)%N; /* loops: next on the last slide goes to the first, back on the first goes to the last */if(i===cur)return;
