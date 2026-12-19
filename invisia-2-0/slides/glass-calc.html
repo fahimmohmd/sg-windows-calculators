@@ -177,6 +177,7 @@ function drag(targets,fn){targets.forEach(t=&gt;{let on=false;t.addEventListener
 const fmtN=v=&gt;round(v).toLocaleString(&quot;en-IN&quot;), r5=v=&gt;5*round(v/5), fmtW=v=&gt;(v&lt;0?&quot;−&quot;:&quot;&quot;)+abs(r5(v))+&quot; W&quot;, rate=()=&gt;5+st.rt*.5, rupee=v=&gt;&quot;₹&quot;+fmtN(10*round(rate()*max(0,v)/10));
 
 /* ================= LEFT: inputs + savings ================= */
+const _n0=svg.childNodes.length; /* inputs are drawn as before, then moved below the savings card */
 const LW=780, LBL=28, X0=140, X1=556, OUTX=584;
 el(&quot;rect&quot;,{x:1,y:1,width:LW-2,height:496,rx:0,fill:&quot;#fff&quot;,stroke:LINE,&quot;stroke-width&quot;:2});
 el(&quot;text&quot;,{x:LBL,y:40,fs:14,fw:700,fill:MUT,ls:1.6},null,&quot;YOUR INPUTS&quot;);
@@ -218,8 +219,9 @@ const sStar=slider(&quot;AC rating&quot;,364,5,&quot;star&quot;), sWin=slider(&q
 set(sWin.out,&quot;y&quot;,410);const winSub=el(&quot;text&quot;,{x:OUTX,y:428,fs:13,fill:MUT});
 [1,10,50,100,200,500,1000].forEach(v=&gt;{const i=WN.indexOf(v);el(&quot;text&quot;,{x:X0+i/(WN.length-1)*(X1-X0),y:438,fs:11,ta:&quot;middle&quot;,fill:&quot;#8e8e93&quot;},null,v.toLocaleString(&quot;en-IN&quot;))});
 
-/* savings card */
-const SY=512;
+{const g=el(&quot;g&quot;,{transform:&quot;translate(0,344)&quot;});[...svg.childNodes].slice(_n0,-1).forEach(n=&gt;g.appendChild(n))}
+/* savings card: top left */
+const SY=0;
 el(&quot;rect&quot;,{x:0,y:SY,width:LW,height:328,rx:0,fill:NAVY});
 const svHead=el(&quot;text&quot;,{x:32,y:SY+50,fs:22,fw:600,fill:&quot;#d6e7f7&quot;});
 const svBig=el(&quot;text&quot;,{x:26,y:SY+162,fs:116,fw:700,fill:&quot;#fff&quot;}),svYear=el(&quot;tspan&quot;,{fs:28,fw:600,fill:&quot;#d6e7f7&quot;,dx:14},svBig,&quot;a year&quot;);
