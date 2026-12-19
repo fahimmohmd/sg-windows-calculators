@@ -144,7 +144,7 @@ html.turn #jt{left:calc(50% - 45px)}
 <script>
 /* freshness: GitHub Pages lets browsers keep index.html for 10 minutes. On every open, ask for version.json past the cache;
    if a newer build is out, reload once onto it (?v=build), so a phone that opened the page earlier always gets the latest. */
-const BUILD="20261218191159";
+const BUILD="20261219061800";
 fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===BUILD)return;
   const u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.href)}).catch(()=>{});
 </script>
@@ -421,6 +421,18 @@ addEventListener('keydown',e=>{
   if(window.deckJumpKey(e.key,false)){e.preventDefault();e.stopImmediatePropagation()}
 },true);
 })();
+</script>
+<script>
+/* screensaver: after 30 s with no touch, click, key or mouse move, go to the next slide every 10 s (looping) until someone interacts.
+   Taps and moves inside a slide count too (slides post deckFx "input" / deckKey). Paused while the menu or overview is open or the tab is hidden. */
+(()=>{const WAIT=30000,EVERY=10000;let t=0;
+const ov=document.getElementById('ov');
+function adv(){if(!document.hidden&&menu.hidden&&ov.hidden){navDir='fwd';try{go(cur+1)}finally{navDir=null}}t=setTimeout(adv,EVERY)}
+function poke(){clearTimeout(t);t=setTimeout(adv,WAIT)}
+["pointermove","pointerdown","keydown","wheel","touchstart"].forEach(k=>addEventListener(k,poke,{passive:true,capture:true}));
+addEventListener("message",e=>{const m=e.data||{};if(m.deckFx==="input"||m.deckKey)poke()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)poke()});
+poke()})();
 </script>
 <script>
 /* phones: landscape only. Browsers can't force it on load; Android Chrome can lock it once in full screen (needs a tap), iPhone can't, so the overlay asks people to turn the phone. */
