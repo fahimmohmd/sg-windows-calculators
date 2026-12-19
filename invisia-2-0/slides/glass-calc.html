@@ -179,7 +179,7 @@ const fmtN=v=&gt;round(v).toLocaleString(&quot;en-IN&quot;), r5=v=&gt;5*round(v/
 /* ================= LEFT: inputs + savings ================= */
 const _n0=svg.childNodes.length; /* inputs are drawn as before, then moved below the savings card */
 const LW=780, LBL=28, X0=140, X1=556, OUTX=584;
-el(&quot;rect&quot;,{x:1,y:1,width:LW-2,height:496,rx:0,fill:&quot;#fff&quot;,stroke:LINE,&quot;stroke-width&quot;:2});
+el(&quot;rect&quot;,{x:1,y:1,width:LW-2,height:494,rx:18,fill:&quot;#fff&quot;,stroke:LINE,&quot;stroke-width&quot;:2});
 el(&quot;text&quot;,{x:LBL,y:40,fs:14,fw:700,fill:MUT,ls:1.6},null,&quot;YOUR INPUTS&quot;);
 const chipSets=[];
 function chips(label,cy,items,widths,key,valOf,fz=17){return chipsAt(X0,label,cy,items,widths,key,valOf,fz)}
@@ -222,7 +222,7 @@ set(sWin.out,&quot;y&quot;,410);const winSub=el(&quot;text&quot;,{x:OUTX,y:428,f
 {const g=el(&quot;g&quot;,{transform:&quot;translate(0,344)&quot;});[...svg.childNodes].slice(_n0,-1).forEach(n=&gt;g.appendChild(n))}
 /* savings card: top left */
 const SY=0;
-el(&quot;rect&quot;,{x:0,y:SY,width:LW,height:328,rx:0,fill:NAVY});
+el(&quot;rect&quot;,{x:0,y:SY,width:LW,height:328,rx:18,fill:NAVY});
 el(&quot;text&quot;,{x:30,y:SY+62,fs:54,fw:700,fill:&quot;#7fd3d5&quot;,ls:1.5},null,&quot;YOUR SAVINGS&quot;);
 const svHead=el(&quot;text&quot;,{x:32,y:SY+196,fs:19,fw:600,fill:&quot;#d6e7f7&quot;});
 const svBig=el(&quot;text&quot;,{x:26,y:SY+160,fs:104,fw:700,fill:&quot;#fff&quot;}),svYear=el(&quot;tspan&quot;,{fs:30,fw:600,fill:&quot;#d6e7f7&quot;,dx:14},svBig,&quot;saved every year&quot;);
@@ -238,7 +238,7 @@ const svFoot=el(&quot;text&quot;,{x:32,y:SY+308,fs:13,fill:&quot;#9fc0e3&quot;})
 const RX=804,RW=924,TXT=524,PHS=[196,290,196],PY=[368,66,576];
 function panel(i,dark,title,s1,s2,dy){
   const g=el(&quot;g&quot;,{transform:`translate(${RX},${PY[i]})`}),PH=PHS[i];
-  el(&quot;rect&quot;,{x:1,y:1,width:RW-2,height:PH-2,rx:0,fill:dark?DARK:&quot;#fff&quot;,stroke:dark?&quot;none&quot;:LINE,&quot;stroke-width&quot;:2},g);
+  el(&quot;rect&quot;,{x:1,y:1,width:RW-2,height:PH-2,rx:18,fill:dark?DARK:&quot;#fff&quot;,stroke:dark?&quot;none&quot;:LINE,&quot;stroke-width&quot;:2},g);
   const sc=el(&quot;g&quot;,{transform:`translate(-14,${dy})`},g);
   el(&quot;text&quot;,{x:TXT,y:44,fs:24,fw:700,fill:dark?&quot;#fff&quot;:INK},g,title);
   el(&quot;text&quot;,{x:TXT,y:70,fs:16,fill:dark?&quot;#c7c7cc&quot;:MUT},g,s1);
@@ -266,7 +266,7 @@ grad(&quot;gColdOut&quot;,[[0,&quot;#2b9be0&quot;,.7],[1,&quot;#57b6e6&quot;,0]]
 {const p=el(&quot;radialGradient&quot;,{id:&quot;haze&quot;},defs);el(&quot;stop&quot;,{offset:0,&quot;stop-color&quot;:&quot;#fff4c2&quot;,&quot;stop-opacity&quot;:.95},p);el(&quot;stop&quot;,{offset:.4,&quot;stop-color&quot;:&quot;#ffc46b&quot;,&quot;stop-opacity&quot;:.55},p);el(&quot;stop&quot;,{offset:1,&quot;stop-color&quot;:&quot;#ffb547&quot;,&quot;stop-opacity&quot;:0},p)}
 const W0=206,W1=300,OP0=36,OP1=172;          /* wall faces, opening top/bottom */
 function section(g,id){
-  const cp=el(&quot;clipPath&quot;,{id},defs);el(&quot;rect&quot;,{x:12,y:12,width:488,height:188,rx:0},cp);
+  const cp=el(&quot;clipPath&quot;,{id},defs);el(&quot;rect&quot;,{x:12,y:12,width:488,height:188,rx:12},cp);
   const S=el(&quot;g&quot;,{&quot;clip-path&quot;:`url(#${id})`,transform:&quot;translate(0,-6)&quot;},g);
   const outBg=el(&quot;rect&quot;,{x:12,y:12,width:W0-12,height:188,fill:&quot;url(#gOutHot)&quot;},S);
   const sunHaze=el(&quot;circle&quot;,{cx:40,cy:28,r:70,fill:&quot;url(#haze)&quot;},S);
@@ -334,7 +334,7 @@ const moon=el(&quot;path&quot;,{d:&quot;M6 -18A18 18 0 1 0 6 18A13 13 0 1 1 6 -1
 
 /* time row: below the SHGC card */
 const TC=0,TY=TC+24,TX0=RX+160,TX1=RX+780;
-el(&quot;rect&quot;,{x:RX+1,y:TC+1,width:RW-2,height:54,rx:0,fill:&quot;#fff&quot;,stroke:LINE,&quot;stroke-width&quot;:2});
+el(&quot;rect&quot;,{x:RX+1,y:TC+1,width:RW-2,height:54,rx:18,fill:&quot;#fff&quot;,stroke:LINE,&quot;stroke-width&quot;:2});
 el(&quot;text&quot;,{x:RX+28,y:TY+6,fs:17,fw:600,fill:MUT},null,&quot;Time&quot;);
 const playG=el(&quot;g&quot;,{class:&quot;c&quot;});el(&quot;rect&quot;,{x:RX+86,y:TY-16,width:44,height:32,rx:16,fill:ORANGE},playG);
 const playTx=el(&quot;text&quot;,{x:RX+108,y:TY+6,fs:15,ta:&quot;middle&quot;,fill:&quot;#fff&quot;},playG,&quot;▶&quot;);
@@ -358,7 +358,7 @@ for(let k=0;k&lt;6;k++){leakIn.push({p:el(&quot;path&quot;,{fill:&quot;none&quot
 
 /* right-now strip */
 const NY=784,BX=RX+524,BW=372,BS=BW/1000;
-el(&quot;rect&quot;,{x:RX+1,y:NY+1,width:RW-2,height:54,rx:0,fill:&quot;#fff&quot;,stroke:LINE,&quot;stroke-width&quot;:2});
+el(&quot;rect&quot;,{x:RX+1,y:NY+1,width:RW-2,height:52,rx:18,fill:&quot;#fff&quot;,stroke:LINE,&quot;stroke-width&quot;:2});
 el(&quot;text&quot;,{x:RX+28,y:NY+21,fs:14,fw:600,fill:MUT},null,&quot;Right now: heat through 1 m² of window&quot;);
 const nowT=el(&quot;text&quot;,{x:RX+28,y:NY+46,fs:24,fw:700,fill:INK}),nowSub=el(&quot;tspan&quot;,{fs:14,fw:400,fill:MUT,dx:12},nowT);
 const bU=el(&quot;rect&quot;,{x:BX,y:NY+11,height:16,rx:5,fill:ORANGE}),bS=el(&quot;rect&quot;,{y:NY+11,height:16,rx:5,fill:SUNY}),bL=el(&quot;rect&quot;,{y:NY+11,height:16,rx:5,fill:TEAL});
@@ -369,7 +369,7 @@ const legend=el(&quot;text&quot;,{x:BX,y:NY+46,fs:12,fill:MUT});
 const pop=el(&quot;g&quot;,{visibility:&quot;hidden&quot;});
 el(&quot;rect&quot;,{x:0,y:0,width:1728,height:840,fill:&quot;rgba(20,20,30,.18)&quot;},pop).addEventListener(&quot;click&quot;,()=&gt;set(pop,&quot;visibility&quot;,&quot;hidden&quot;));
 {const big=MORE.length&gt;24,cols=big?8:4,cw=big?188:150,ch=big?40:44,px=96,py=big?70:150,ph=60+Math.ceil(MORE.length/cols)*ch;
- el(&quot;rect&quot;,{x:px,y:py,width:cols*cw+28,height:ph,rx:0,fill:&quot;#fff&quot;,stroke:LINE,&quot;stroke-width&quot;:2,filter:&quot;drop-shadow(0 8px 24px rgba(0,0,0,.18))&quot;},pop);
+ el(&quot;rect&quot;,{x:px,y:py,width:cols*cw+28,height:ph,rx:18,fill:&quot;#fff&quot;,stroke:LINE,&quot;stroke-width&quot;:2,filter:&quot;drop-shadow(0 8px 24px rgba(0,0,0,.18))&quot;},pop);
  el(&quot;text&quot;,{x:px+24,y:py+34,fs:14,fw:700,fill:MUT,ls:1.6},pop,&quot;MORE CITIES&quot;);
  MORE.forEach((c,i)=&gt;{const x=px+14+(i%cols)*cw,y=py+50+floor(i/cols)*ch,g=el(&quot;g&quot;,{class:&quot;c&quot;},pop);
    el(&quot;rect&quot;,{x,y,width:cw-10,height:36,rx:18,fill:&quot;#f5f5f7&quot;,stroke:&quot;#d2d2d7&quot;},g);el(&quot;text&quot;,{x:x+(cw-10)/2,y:y+24,fs:16,fw:600,ta:&quot;middle&quot;,fill:INK},g,c);
