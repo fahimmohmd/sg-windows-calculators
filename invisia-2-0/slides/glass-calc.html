@@ -223,12 +223,13 @@ set(sWin.out,&quot;y&quot;,410);const winSub=el(&quot;text&quot;,{x:OUTX,y:428,f
 /* savings card: top left */
 const SY=0;
 el(&quot;rect&quot;,{x:0,y:SY,width:LW,height:328,rx:0,fill:NAVY});
-const svHead=el(&quot;text&quot;,{x:32,y:SY+50,fs:22,fw:600,fill:&quot;#d6e7f7&quot;});
-const svBig=el(&quot;text&quot;,{x:26,y:SY+162,fs:116,fw:700,fill:&quot;#fff&quot;}),svYear=el(&quot;tspan&quot;,{fs:28,fw:600,fill:&quot;#d6e7f7&quot;,dx:14},svBig,&quot;a year&quot;);
+el(&quot;text&quot;,{x:30,y:SY+62,fs:54,fw:700,fill:&quot;#7fd3d5&quot;,ls:1.5},null,&quot;YOUR SAVINGS&quot;);
+const svHead=el(&quot;text&quot;,{x:32,y:SY+196,fs:19,fw:600,fill:&quot;#d6e7f7&quot;});
+const svBig=el(&quot;text&quot;,{x:26,y:SY+160,fs:104,fw:700,fill:&quot;#fff&quot;}),svYear=el(&quot;tspan&quot;,{fs:30,fw:600,fill:&quot;#d6e7f7&quot;,dx:14},svBig,&quot;saved every year&quot;);
 /* ₹ from a ₹ amount (same rounding as rupee()); the big figure is refitted on every frame */
-const rs=v=&gt;&quot;₹&quot;+fmtN(10*round(v/10)),fitBig=()=&gt;{set(svBig,&quot;font-size&quot;,116);const L=svBig.getComputedTextLength(),t=svYear.getComputedTextLength()+14,M=LW-64;if(L&gt;M)set(svBig,&quot;font-size&quot;,(116*(M-t)/(L-t)).toFixed(1))};
-const svSplit=el(&quot;text&quot;,{x:32,y:SY+206,fs:22,fw:600,fill:&quot;#d6e7f7&quot;});
-const svKwh=el(&quot;text&quot;,{x:32,y:SY+240,fs:18,fill:&quot;#b9d3ee&quot;});
+const rs=v=&gt;&quot;₹&quot;+fmtN(10*round(v/10)),fitBig=()=&gt;{set(svBig,&quot;font-size&quot;,104);const L=svBig.getComputedTextLength(),t=svYear.getComputedTextLength()+14,M=LW-64;if(L&gt;M)set(svBig,&quot;font-size&quot;,(104*(M-t)/(L-t)).toFixed(1))};
+const svSplit=el(&quot;text&quot;,{x:32,y:SY+224,fs:19,fw:600,fill:&quot;#d6e7f7&quot;});
+const svKwh=el(&quot;text&quot;,{x:32,y:SY+250,fs:16,fill:&quot;#b9d3ee&quot;});
 el(&quot;path&quot;,{d:`M32 ${SY+262}H${LW-32}`,stroke:&quot;#2f68a8&quot;,&quot;stroke-width&quot;:2});
 el(&quot;text&quot;,{x:32,y:SY+288,fs:13,fill:&quot;#9fc0e3&quot;},null,&quot;Regular window: clear single glass (SGU) in aluminium (U 6.04, SHGC 0.66), class 1 seals. U, SHGC = 80% glass + 20% frame.&quot;);
 const svFoot=el(&quot;text&quot;,{x:32,y:SY+308,fs:13,fill:&quot;#9fc0e3&quot;});
@@ -457,7 +458,7 @@ function update(){mkWin();
   const rows=yearTable(),kwh=WIN.map((w,i)=&gt;annual(rows,w[1],w[2],LEAK[i?st.cl:0])),seal=annual(rows,U,G,50)-annual(rows,U,G,LEAK[st.cl]),sav=kwh[0]-kwh[st.g];
   const on=acMonths(),k=on.filter(Boolean).length;let span=&quot;no AC months&quot;;
   if(k==12)span=&quot;AC all year&quot;;else if(k){let st0=on.findIndex((v,i)=&gt;v&amp;&amp;!on[(i+11)%12]),en=(st0+k-1)%12;span=on.every((v,i)=&gt;v===(((i-st0+12)%12)&lt;k))?`AC ${MON[st0]}–${MON[en]}`:`AC ${k} months`}
-  svHead.textContent=`${TYPES[st.wt][0]}, ${GLASS[st.gl][0]} ${st.gu} vs a regular window, per year`;
+  svHead.textContent=`with ${TYPES[st.wt][0]}, ${GLASS[st.gl][0]} ${st.gu}, compared to a regular window`;
   rollTo(svBig,rate()*max(0,sav),rs,{step:fitBig});
   rollTo(svSplit,[rate()*max(0,sav-seal),rate()*max(0,seal),kwh[0]?round(sav/kwh[0]*100):0],([a,b,c])=&gt;`Glass &amp; frame ${rs(a)} + sealing ${rs(b)} · ${round(c)}% less AC energy`);
   rollTo(svKwh,[kwh[0],kwh[st.g]],([a,b])=&gt;`${fmtN(a)} → ${fmtN(b)} kWh a year · at ₹${rate().toFixed(1)}/kWh · ${span} · ${acH} h a day`);

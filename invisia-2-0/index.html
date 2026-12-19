@@ -144,7 +144,7 @@ html.turn #jt{left:calc(50% - 45px)}
 <script>
 /* freshness: GitHub Pages lets browsers keep index.html for 10 minutes. On every open, ask for version.json past the cache;
    if a newer build is out, reload once onto it (?v=build), so a phone that opened the page earlier always gets the latest. */
-const BUILD="20261219095531";
+const BUILD="20261219100127";
 fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||j.v===BUILD)return;
   const u=new URL(location.href);if(u.searchParams.get('v')===j.v)return;u.searchParams.set('v',j.v);location.replace(u.href)}).catch(()=>{});
 </script>
